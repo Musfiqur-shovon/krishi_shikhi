@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>কৃষি শিখি এগ্রো লিমিটেড</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #0d3320;
+    --green-dark: #1a5c35;
+    --green-mid: #2d8a52;
+    --green-bright: #3cb96e;
+    --green-light: #7de0a2;
+    --green-pale: #d4f5e2;
+    --gold: #c8941a;
+    --gold-light: #f5c842;
+    --cream: #faf7f0;
+    --earth: #8b5e3c;
+    --earth-light: #c49a6c;
+    --dark: #0a1f13;
+    --text-main: #1a2e1e;
+    --text-muted: #5a7a60;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    color: var(--text-main);
+    background: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(10,31,19,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(61,185,110,0.2);
+    padding: 0 6%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-logo img {
+    height: 48px; width: 48px; object-fit: contain;
+    border-radius: 8px;
+  }
+  .nav-logo-text {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--green-bright);
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+  }
+  .nav-logo-text span {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--green-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+    font-family: 'Raleway', sans-serif;
+  }
+  .nav-links a:hover { color: var(--green-bright); }
+  .nav-cta {
+    background: var(--green-bright);
+    color: var(--dark) !important;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-weight: 700 !important;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--green-light) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding: 120px 6% 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(45,138,82,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 10% 80%, rgba(13,51,32,0.8) 0%, transparent 60%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--green-bright) 0, var(--green-bright) 1px,
+      transparent 0, transparent 50%
+    );
+    background-size: 40px 40px;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 680px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(61,185,110,0.12);
+    border: 1px solid rgba(61,185,110,0.3);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--green-light);
+    font-family: 'Raleway', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green-bright);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  .hero h1 {
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: 900;
+    color: white;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  .hero h1 .accent { color: var(--green-bright); }
+  .hero-subtitle {
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: clamp(18px, 2.5vw, 24px);
+    color: var(--green-light);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 560px;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--green-bright);
+    color: var(--dark);
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    font-family: 'Raleway', sans-serif;
+    transition: all 0.3s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover {
+    background: var(--green-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(61,185,110,0.4);
+  }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    font-family: 'Raleway', sans-serif;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--green-bright);
+    color: var(--green-bright);
+  }
+  .hero-visual {
+    position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+    width: 420px; height: 420px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-logo-glow {
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,138,82,0.25) 0%, transparent 70%);
+    display: flex; align-items: center; justify-content: center;
+    animation: float 6s ease-in-out infinite;
+  }
+  .hero-logo-glow img {
+    width: 260px; height: 260px; object-fit: contain;
+    filter: drop-shadow(0 0 40px rgba(61,185,110,0.4));
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+  }
+  .hero-stats {
+    position: absolute; bottom: 60px; left: 6%;
+    display: flex; gap: 48px;
+  }
+  /* .stat { } */
+  .stat-num {
+    font-family: 'Raleway', sans-serif;
+    font-size: 32px; font-weight: 900;
+    color: var(--green-bright);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 6%; }
+  .section-label {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    color: var(--green-deep);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .section-title .hl { color: var(--green-mid); }
+  .section-desc {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 560px;
+    margin-bottom: 60px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-image-stack {
+    position: relative; height: 480px;
+  }
+  .about-card-main {
+    position: absolute;
+    width: 75%;
+    height: 360px;
+    background-image: url("images/brand.jpeg");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* background: linear-gradient(135deg, var(--green-dark), var(--green-deep)); */
+    border-radius: 24px;
+    top: 0; left: 0;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-card-main svg {
+    width: 80%; opacity: 0.15;
+  }
+  .about-card-float {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 60%;
+    background: var(--cream);
+    border: 2px solid var(--green-pale);
+    border-radius: 20px;
+    padding: 28px;
+  }
+  .about-card-float h4 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-mid);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .about-pill {
+    display: inline-block;
+    background: var(--green-pale);
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin: 3px;
+  }
+  .about-content .section-desc { margin-bottom: 36px; }
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .about-feature-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: var(--green-pale);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .about-feature h5 {
+    font-size: 14px; font-weight: 600;
+    color: var(--green-deep); margin-bottom: 2px;
+  }
+  .about-feature p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── MISSION/VISION ── */
+  .mission-section {
+    background: var(--green-deep);
+    position: relative; overflow: hidden;
+  }
+  .mission-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(61,185,110,0.03) 0, rgba(61,185,110,0.03) 1px,
+      transparent 0, transparent 60px
+    );
+  }
+  .mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    position: relative; z-index: 1;
+  }
+  .mission-block {
+    background: rgba(255,255,255,0.04);
+    padding: 48px 40px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.3s;
+  }
+  .mission-block:hover { background: rgba(61,185,110,0.08); }
+  .mission-block:first-child { border-radius: 16px 0 0 16px; }
+  .mission-block:last-child { border-radius: 0 16px 16px 0; }
+  .mission-icon {
+    font-size: 36px; margin-bottom: 20px;
+  }
+  .mission-block h3 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 20px; font-weight: 800;
+    color: var(--green-bright);
+    margin-bottom: 16px;
+  }
+  .mission-block p, .mission-block li {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.9;
+  }
+  .mission-block ul { list-style: none; }
+  .mission-block ul li::before {
+    content: '→ ';
+    color: var(--green-bright);
+    font-weight: 700;
+  }
+
+  /* ── SERVICES / PACKAGES ── */
+  .services { background: var(--cream); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .service-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(45,138,82,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(13,51,32,0.12);
+  }
+  .service-card-header {
+    height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px;
+    position: relative; overflow: hidden;
+  }
+  .bg-green { background: linear-gradient(135deg, #1a5c35, #2d8a52); }
+  .bg-gold  { background: linear-gradient(135deg, #8b5e3c, #c8941a); }
+  .bg-teal  { background: linear-gradient(135deg, #0d6066, #1d9e75); }
+  .service-card-body { padding: 28px; }
+  .service-card-body h3 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 18px; font-weight: 800;
+    color: var(--green-deep);
+    margin-bottom: 10px;
+  }
+  .service-card-body p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .service-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .service-tag {
+    font-size: 11px; font-weight: 600;
+    color: var(--green-dark);
+    background: var(--green-pale);
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  /* ── PACKAGE ── */
+  .package-section { background: white; }
+  .package-wrap {
+    background: var(--green-deep);
+    border-radius: 32px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .package-info {
+    padding: 64px 56px;
+    position: relative;
+  }
+  .package-info::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(61,185,110,0.04) 0, rgba(61,185,110,0.04) 1px,
+      transparent 0, transparent 40px
+    );
+  }
+  .package-info > * { position: relative; z-index: 1; }
+  .package-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    font-family: 'Raleway', sans-serif;
+  }
+  .package-info h2 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 36px; font-weight: 900;
+    color: white; line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .package-info .price {
+    font-family: 'Raleway', sans-serif;
+    font-size: 14px; color: var(--green-light);
+    margin-bottom: 32px;
+  }
+  .package-includes {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px;
+  }
+  .package-includes span {
+    background: rgba(61,185,110,0.15);
+    border: 1px solid rgba(61,185,110,0.3);
+    color: var(--green-light);
+    font-size: 13px; font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+  .package-info a {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-bright);
+    color: var(--dark);
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-weight: 700;
+    text-decoration: none;
+    font-family: 'Raleway', sans-serif;
+    font-size: 14px;
+    transition: all 0.3s;
+  }
+  .package-info a:hover { background: var(--green-light); }
+  .package-days { padding: 40px 48px; background: rgba(255,255,255,0.04); }
+  .day-card {
+    margin-bottom: 32px;
+  }
+  .day-card:last-child { margin-bottom: 0; }
+  .day-label {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .day-label::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+  .day-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    margin-bottom: 10px;
+  }
+  .day-dot {
+    width: 8px; height: 8px;
+    background: var(--green-bright);
+    border-radius: 50%;
+    margin-top: 7px; flex-shrink: 0;
+  }
+  .day-item p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  /* ── PRODUCTS ── */
+  .products { background: var(--cream); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .product-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid rgba(45,138,82,0.08);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .product-card:hover {
+    border-color: var(--green-bright);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(13,51,32,0.1);
+  }
+  .product-emoji { font-size: 40px; margin-bottom: 14px; }
+  .product-card h4 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 6px;
+  }
+  .product-card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .product-badge {
+    display: inline-block;
+    background: var(--green-pale);
+    color: var(--green-dark);
+    font-size: 10px; font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 100px;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── WHY CHOOSE ── */
+  .why { background: white; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .why-card {
+    border-left: 3px solid var(--green-bright);
+    padding: 28px 28px 28px 32px;
+    background: var(--cream);
+    border-radius: 0 16px 16px 0;
+    transition: all 0.3s;
+  }
+  .why-card:hover {
+    background: var(--green-pale);
+    border-left-color: var(--green-dark);
+  }
+  .why-num {
+    font-family: 'Raleway', sans-serif;
+    font-size: 48px; font-weight: 900;
+    color: var(--green-pale);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .why-card h4 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 8px;
+  }
+  .why-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── GOALS ── */
+  .goals { background: var(--cream); }
+  .goals-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+  }
+  .goals-block h3 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 22px; font-weight: 800;
+    color: var(--green-deep);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .goal-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 16px;
+    background: white;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(45,138,82,0.08);
+    transition: border-color 0.3s;
+  }
+  .goal-item:hover { border-color: var(--green-bright); }
+  .goal-check {
+    width: 24px; height: 24px; flex-shrink: 0;
+    background: var(--green-pale);
+    color: var(--green-mid);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    margin-top: 2px;
+  }
+  .goal-item p { font-size: 14px; color: var(--text-main); line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--dark);
+    position: relative; overflow: hidden;
+  }
+  .contact::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(45,138,82,0.12) 0%, transparent 70%);
+  }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    position: relative; z-index: 1;
+  }
+  .contact-info .section-title { color: white; }
+  .contact-info .section-desc { color: rgba(255,255,255,0.55); }
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(61,185,110,0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .contact-item h5 {
+    font-size: 11px; font-weight: 600;
+    color: var(--green-light);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 4px;
+    font-family: 'Raleway', sans-serif;
+  }
+  .contact-item p { font-size: 14px; color: rgba(255,255,255,0.7); }
+  .contact-form-wrap {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 40px;
+  }
+  .contact-form-wrap h3 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 22px; font-weight: 800;
+    color: white; margin-bottom: 28px;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: 12px; font-weight: 600;
+    color: var(--green-light);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    font-family: 'Raleway', sans-serif;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: white;
+    font-size: 14px;
+    font-family: 'Hind Siliguri', sans-serif;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--green-bright);
+  }
+  .form-group textarea { min-height: 100px; resize: vertical; }
+  .form-group select option { background: var(--dark); }
+  .btn-form {
+    width: 100%;
+    background: var(--green-bright);
+    color: var(--dark);
+    border: none;
+    border-radius: 100px;
+    padding: 14px;
+    font-size: 15px; font-weight: 700;
+    font-family: 'Raleway', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 8px;
+  }
+  .btn-form:hover {
+    background: var(--green-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(61,185,110,0.3);
+  }
+  .social-links {
+    display: flex; gap: 12px; margin-top: 24px;
+  }
+  .social-link {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    font-size: 16px;
+    transition: all 0.3s;
+  }
+  .social-link:hover {
+    background: rgba(61,185,110,0.2);
+    border-color: var(--green-bright);
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060f09;
+    padding: 32px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-top: 1px solid rgba(61,185,110,0.1);
+  }
+  .footer-slogan {
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-slogan strong {
+    color: var(--green-bright);
+    display: block;
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    text-align: right;
+  }
+
+  /* ── HERO SLIDER ── */
+  .hero-slider {
+    position: absolute; inset: 0; z-index: 0;
+    overflow: hidden;
+  }
+  .hero-slide {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 1.4s cubic-bezier(0.4,0,0.2,1), transform 7s linear;
+  }
+  .hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .hero-slide::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(10,31,19,0.88) 0%,
+      rgba(10,31,19,0.55) 55%,
+      rgba(10,31,19,0.3) 100%
+    );
+  }
+  .slide-1 { background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=80'); }
+  .slide-2 { background-image: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1600&q=80'); }
+  .slide-3 { background-image: url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1600&q=80'); }
+  .slide-4 { background-image: url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=1600&q=80'); }
+  .slide-5 { background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600&q=80'); }
+
+  .hero-slider-nav {
+    position: absolute; bottom: 130px; left: 6%; z-index: 10;
+    display: flex; gap: 8px; align-items: center;
+  }
+  .slider-dot {
+    width: 28px; height: 3px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.4s;
+  }
+  .slider-dot.active {
+    background: var(--green-bright);
+    width: 48px;
+  }
+  .hero-slide-caption {
+    position: absolute; bottom: 155px; right: 6%; z-index: 10;
+    text-align: right;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .hero-slide-caption.active {
+    opacity: 1; transform: none;
+  }
+  .hero-slide-caption span {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+  .hero-slide-caption strong {
+    display: block;
+    font-family: 'Raleway', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--green-light);
+    margin-top: 2px;
+  }
+
+  /* ── GALLERY SLIDER ── */
+  .gallery-section {
+    background: var(--green-deep);
+    padding: 80px 0 80px 6%;
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(61,185,110,0.03) 0, rgba(61,185,110,0.03) 1px,
+      transparent 0, transparent 120px
+    );
+  }
+  .gallery-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    padding-right: 6%;
+    margin-bottom: 40px;
+    position: relative; z-index: 1;
+  }
+  .gallery-header h2 {
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 900;
+    color: white;
+    line-height: 1.15;
+  }
+  .gallery-header h2 span { color: var(--green-bright); }
+  .gallery-header p {
+    font-size: 14px; color: rgba(255,255,255,0.5);
+    max-width: 280px; text-align: right; line-height: 1.6;
+  }
+  .gallery-track-wrap {
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    will-change: transform;
+  }
+  .gallery-card {
+    flex-shrink: 0;
+    width: 340px;
+    height: 420px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    background: var(--green-dark);
+  }
+  .gallery-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    display: block;
+  }
+  .gallery-card:hover img { transform: scale(1.07); }
+  .gallery-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,31,19,0.85) 0%, transparent 55%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 28px;
+  }
+  .gallery-card-tag {
+    display: inline-block;
+    background: rgba(61,185,110,0.25);
+    border: 1px solid rgba(61,185,110,0.4);
+    color: var(--green-light);
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 100px;
+    margin-bottom: 10px;
+    font-family: 'Raleway', sans-serif;
+    width: fit-content;
+  }
+  .gallery-card-overlay h4 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 17px; font-weight: 800;
+    color: white; line-height: 1.3;
+  }
+  .gallery-card-overlay p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+  .gallery-nav {
+    display: flex; gap: 10px; align-items: center;
+    padding-right: 6%;
+    margin-top: 32px;
+    position: relative; z-index: 1;
+    justify-content: flex-end;
+  }
+  .gallery-btn {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .gallery-btn:hover {
+    background: var(--green-bright);
+    border-color: var(--green-bright);
+    color: var(--dark);
+  }
+  .gallery-progress {
+    flex: 1; max-width: 200px;
+    height: 2px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .gallery-progress-bar {
+    height: 100%;
+    background: var(--green-bright);
+    border-radius: 1px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── TESTIMONIALS SLIDER ── */
+  .testimonials-section {
+    background: var(--cream);
+    padding: 100px 6%;
+    overflow: hidden;
+  }
+  .testi-track-wrap {
+    overflow: hidden; margin-top: 48px;
+  }
+  .testi-track {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .testi-card {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 0 6px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testi-item {
+    background: white;
+    border-radius: 20px;
+    padding: 32px 28px;
+    border: 1px solid rgba(45,138,82,0.08);
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .testi-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(13,51,32,0.09);
+  }
+  .testi-quote {
+    font-size: 48px;
+    color: var(--green-pale);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .testi-item p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .testi-stars {
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+  .testi-author {
+    display: flex; align-items: center; gap: 12px;
+    border-top: 1px solid rgba(45,138,82,0.08);
+    padding-top: 16px;
+  }
+  .testi-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Raleway', sans-serif;
+    flex-shrink: 0;
+  }
+  .av-g { background: #d4f5e2; color: var(--green-dark); }
+  .av-b { background: #ddeeff; color: #1a4466; }
+  .av-o { background: #fdefd5; color: #8b5e1a; }
+  .testi-author-info h5 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--green-deep);
+  }
+  .testi-author-info span {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .testi-controls {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; margin-top: 40px;
+  }
+  .testi-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(45,138,82,0.2);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .testi-dot.active {
+    background: var(--green-mid);
+    width: 24px;
+    border-radius: 4px;
+  }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero-visual { display: none; }
+    .about, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .mission-grid, .services-grid, .products-grid { grid-template-columns: 1fr; }
+    .package-wrap { grid-template-columns: 1fr; }
+    .why-grid, .goals-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="images/logo.jpeg" alt="Krishi Shikhi Logo">
+    <div class="nav-logo-text">
+      KRISHI SHIKHI
+      <span>Agro Limited</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#package">Package</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+ <section class="hero" id="home">
+  <!-- Background Slider -->
+  <div class="hero-slider" id="heroSlider">
+    <div class="hero-slide slide-1 active"></div>
+    <div class="hero-slide slide-2"></div>
+    <div class="hero-slide slide-3"></div>
+    <div class="hero-slide slide-4"></div>
+    <div class="hero-slide slide-5"></div>
+  </div>
+  <div class="hero-pattern"></div>
+  <!-- Slide dots nav -->
+  <div class="hero-slider-nav" id="heroSliderNav">
+    <div class="slider-dot active" onclick="goToSlide(0)"></div>
+    <div class="slider-dot" onclick="goToSlide(1)"></div>
+    <div class="slider-dot" onclick="goToSlide(2)"></div>
+    <div class="slider-dot" onclick="goToSlide(3)"></div>
+    <div class="slider-dot" onclick="goToSlide(4)"></div>
+  </div>
+  <!-- Captions per slide -->
+  <div class="hero-slide-caption active" id="cap0"><span>নাটোর, বাংলাদেশ</span><strong>সবুজ মাঠের সৌন্দর্য</strong></div>
+  <div class="hero-slide-caption" id="cap1"><span>আমাদের খামার</span><strong>তাজা ফসল সংগ্রহ</strong></div>
+  <div class="hero-slide-caption" id="cap2"><span>কৃষি প্রশিক্ষণ</span><strong>হাতে-কলমে শিক্ষা</strong></div>
+  <div class="hero-slide-caption" id="cap3"><span>অর্গানিক পণ্য</span><strong>প্রকৃতির সেরা উপহার</strong></div>
+  <div class="hero-slide-caption" id="cap4"><span>কৃষি পর্যটন</span><strong>গ্রামীণ জীবনের স্বাদ</strong></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">শিখি কৃষি, গড়ি সমৃদ্ধ বাংলাদেশ</div>
+    <h1>কৃষি শিখি<br><span class="accent">এগ্রো লিমিটেড</span></h1>
+    <div class="hero-subtitle">Krishi Shikhi Agro Limited</div>
+    <p>কৃষি শিক্ষা, কৃষি পর্যটন, খামার ব্যবস্থাপনা এবং নিরাপদ খাদ্য সরবরাহকে একত্রিত করা একটি সমন্বিত কৃষিভিত্তিক উদ্যোগ।</p>
+    <div class="hero-btns">
+      <a href="#package" class="btn-primary">আমাদের প্যাকেজ দেখুন →</a>
+      <a href="#about" class="btn-outline">আরও জানুন</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-logo-glow">
+      <img src="images/logo.jpeg" alt="Krishi Shikhi Logo">
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">২টি</div>
+      <div class="stat-label">অফিস লোকেশন</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">১০০%</div>
+      <div class="stat-label">অর্গানিক পণ্য</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">৮+</div>
+      <div class="stat-label">পণ্যের ক্যাটাগরি</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-image-stack">
+    <div class="about-card-main">
+      <!-- <img src="images/brand.jpeg"  style="width: 100%; height: 360px; object-fit: contain;" alt="Brand"> -->
+      <div style="position:absolute;bottom:30px;left:30px;right:30px;text-align:center;">
+        <div style="font-family:'Raleway',sans-serif;font-size:48px;font-weight:900;color:rgba(255,255,255,0.15);line-height:1;">নাটোর</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase;font-family:'Raleway',sans-serif;">প্রশিক্ষণ কেন্দ্র</div>
+      </div>
+    </div>
+    <div class="about-card-float">
+      <h4>আমাদের বিশেষত্ব</h4>
+      <div>
+        <span class="about-pill">🌾 কৃষি শিক্ষা</span>
+        <span class="about-pill">🐟 মৎস্য চাষ</span>
+        <span class="about-pill">🌿 অর্গানিক</span>
+        <span class="about-pill">🏕️ এগ্রো ট্যুরিজম</span>
+        <span class="about-pill">🥛 ডেইরি শপ</span>
+        <span class="about-pill">👨‍🌾 খামার ব্যবস্থাপনা</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-content">
+    <p class="section-label">আমাদের পরিচয়</p>
+    <h2 class="section-title">একটি <span class="hl">সামাজিক ও বাণিজ্যিক</span> কৃষি উদ্যোগ</h2>
+    <p class="section-desc">আমরা নাটোরে একটি কৃষিভিত্তিক প্রশিক্ষণ ও পর্যটন কেন্দ্র গড়ে তুলতে চাই, যেখানে মানুষ বাস্তব কৃষি কার্যক্রম সম্পর্কে শিখতে পারবে এবং গ্রামীণ জীবনের অভিজ্ঞতা অর্জন করতে পারবে।</p>
+    <div class="about-features">
+      <div class="about-feature">
+        <div class="about-feature-icon">🏫</div>
+        <div>
+          <h5>প্রশিক্ষণ কেন্দ্র</h5>
+          <p>বাস্তবভিত্তিক কৃষি ও মৎস্য প্রশিক্ষণ</p>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-icon">🛖</div>
+        <div>
+          <h5>কৃষি পর্যটন</h5>
+          <p>গ্রামীণ জীবনের অনন্য অভিজ্ঞতা</p>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-icon">🥛</div>
+        <div>
+          <h5>ডেইরি শপ</h5>
+          <p>ঢাকায় তাজা দুগ্ধজাত পণ্য সরবরাহ</p>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-icon">🌱</div>
+        <div>
+          <h5>নিরাপদ খাদ্য</h5>
+          <p>সরাসরি খামার থেকে ভোক্তার কাছে</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION / VISION -->
+<section class="mission-section" id="mission">
+  <div class="mission-grid">
+    <div class="mission-block">
+      <div class="mission-icon">🎯</div>
+      <h3>Vision</h3>
+      <p>বাংলাদেশে কৃষিকে আধুনিক, সম্মানজনক এবং টেকসই পেশা হিসেবে প্রতিষ্ঠিত করা এবং কৃষিভিত্তিক কর্মসংস্থানের একটি আদর্শ মডেল তৈরি করা।</p>
+    </div>
+    <div class="mission-block">
+      <div class="mission-icon">🚀</div>
+      <h3>Mission</h3>
+      <ul>
+        <li>বাস্তবভিত্তিক প্রশিক্ষণ প্রদান</li>
+        <li>কৃষি পর্যটনের মাধ্যমে সম্পৃক্ততা</li>
+        <li>নিরাপদ ও অর্গানিক খাদ্য বাজারজাত</li>
+        <li>কৃষকদের ন্যায্য মূল্য নিশ্চিত</li>
+        <li>যুব সমাজকে কৃষিতে উদ্বুদ্ধ করা</li>
+      </ul>
+    </div>
+    <div class="mission-block">
+      <div class="mission-icon">💡</div>
+      <h3>আমাদের মূল্যবোধ</h3>
+      <ul>
+        <li>স্বচ্ছতা ও বিশ্বস্ততা</li>
+        <li>পরিবেশ সংরক্ষণ</li>
+        <li>কৃষকের সম্মান</li>
+        <li>টেকসই উন্নয়ন</li>
+        <li>সামাজিক দায়বদ্ধতা</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="section-label">আমাদের সেবাসমূহ</p>
+  <h2 class="section-title">যা আমরা <span class="hl">অফার করি</span></h2>
+  <p class="section-desc">কৃষি শিক্ষা থেকে শুরু করে তাজা পণ্য সরবরাহ পর্যন্ত — আমাদের সমন্বিত সেবা আপনার জীবনকে সমৃদ্ধ করবে।</p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-card-header bg-green">🌾</div>
+      <div class="service-card-body">
+        <h3>কৃষি প্রশিক্ষণ</h3>
+        <p>অভিজ্ঞ কৃষিবিদদের তত্ত্বাবধানে হাতে-কলমে কৃষি, মৎস্য ও খামার ব্যবস্থাপনা শিক্ষা।</p>
+        <div class="service-tags">
+          <span class="service-tag">ফসল উৎপাদন</span>
+          <span class="service-tag">মৎস্য চাষ</span>
+          <span class="service-tag">সার্টিফিকেট</span>
+        </div>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-card-header bg-gold">🏕️</div>
+      <div class="service-card-body">
+        <h3>কৃষি পর্যটন</h3>
+        <p>নাটোরের মনোরম পরিবেশে গ্রামীণ জীবন অনুভব করুন। খামার পরিদর্শন, সাংস্কৃতিক অনুষ্ঠান উপভোগ করুন।</p>
+        <div class="service-tags">
+          <span class="service-tag">ফার্ম স্টে</span>
+          <span class="service-tag">সাংস্কৃতিক অনুষ্ঠান</span>
+          <span class="service-tag">পরিবার বান্ধব</span>
+        </div>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-card-header bg-teal">🥛</div>
+      <div class="service-card-body">
+        <h3>কৃষি শিখি ডেইরি শপ</h3>
+        <p>ঢাকায় সরাসরি খামার থেকে আনা তাজা দুধ, দই, পনির ও অন্যান্য দুগ্ধজাত পণ্য পাচ্ছেন।</p>
+        <div class="service-tags">
+          <span class="service-tag">তাজা দুধ</span>
+          <span class="service-tag">অর্গানিক</span>
+          <span class="service-tag">হোম ডেলিভারি</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY SLIDER -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header">
+    <div>
+      <p class="section-label" style="color:var(--green-light);">আমাদের গ্যালারি</p>
+      <h2>খামার ও <span>প্রকৃতির</span> সৌন্দর্য</h2>
+    </div>
+    <p>আমাদের কৃষি কেন্দ্র ও খামারের বাস্তব চিত্র — সরাসরি মাঠ থেকে আপনার কাছে।</p>
+  </div>
+  <div class="gallery-track-wrap">
+    <div class="gallery-track" id="galleryTrack">
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&q=80" alt="সবুজ মাঠ" loading="lazy">
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">ফসলের মাঠ</span>
+          <h4>সবুজ ধানক্ষেত</h4>
+          <p>নাটোরের মনোরম ধানক্ষেত যেখানে আধুনিক চাষাবাদ হয়</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=700&q=80" alt="কৃষি" loading="lazy">
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">ফসল সংগ্রহ</span>
+          <h4>তাজা ফসল</h4>
+          <p>কৃষকের হাতে সরাসরি উৎপাদিত জৈব ফসল</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=700&q=80" alt="খামার" loading="lazy">
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">প্রশিক্ষণ</span>
+          <h4>হাতে-কলমে কৃষি শিক্ষা</h4>
+          <p>বিশেষজ্ঞ কৃষিবিদদের সরাসরি নির্দেশনায় শিক্ষা</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=700&q=80" alt="মৎস্য" loading="lazy">
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">মৎস্য খামার</span>
+          <h4>তাজা মাছের পুকুর</h4>
+          <p>আধুনিক পদ্ধতিতে পরিচালিত মৎস্য খামার</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=80" alt="ফুল বাগান" loading="lazy">
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">কৃষি পর্যটন</span>
+          <h4>প্রকৃতির অপরূপ সৌন্দর্য</h4>
+          <p>সুন্দর ফুলবাগান ও প্রকৃতি উপভোগ করুন</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=700&q=80" alt="সবজি" loading="lazy">
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">অর্গানিক পণ্য</span>
+          <h4>তাজা শাকসবজি</h4>
+          <p>কীটনাশকমুক্ত সতেজ মৌসুমি সবজি সংগ্রহ</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=700&q=80" alt="ফলবাগান" loading="lazy">
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">ফলের বাগান</span>
+          <h4>মৌসুমি ফলের সমারোহ</h4>
+          <p>আমাদের বাগানে বিভিন্ন মৌসুমি ফলের সংগ্রহ</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?w=700&q=80" alt="সূর্যোদয়" loading="lazy">
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">গ্রামীণ জীবন</span>
+          <h4>ভোরের মাঠের সৌন্দর্য</h4>
+          <p>গ্রামীণ প্রকৃতির অপরূপ সূর্যোদয়ের দৃশ্য</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="gallery-nav">
+    <div class="gallery-progress"><div class="gallery-progress-bar" id="galleryProgressBar" style="width:0%"></div></div>
+    <button class="gallery-btn" id="galleryPrev" onclick="shiftGallery(-1)">&#8592;</button>
+    <button class="gallery-btn" id="galleryNext" onclick="shiftGallery(1)">&#8594;</button>
+  </div>
+</section>
+
+<!-- PACKAGE -->
+<section class="package-section" id="package">
+  <p class="section-label">বিশেষ অফার</p>
+  <h2 class="section-title" style="margin-bottom:40px;">আমাদের <span class="hl">ট্যুরিজম প্যাকেজ</span></h2>
+  <div class="package-wrap">
+    <div class="package-info">
+      <div class="package-badge">★ বেস্ট প্যাকেজ</div>
+      <h2>২ দিনের কৃষি পর্যটন প্যাকেজ</h2>
+      <p class="price">নাটোর, বাংলাদেশ — সীমিত আসন উপলব্ধ</p>
+      <div class="package-includes">
+        <span>✓ থাকা</span>
+        <span>✓ খাওয়া</span>
+        <span>✓ প্রশিক্ষণ</span>
+        <span>✓ ফার্ম ভিজিট</span>
+        <span>✓ সার্টিফিকেট</span>
+      </div>
+      <a href="#contact">এখনই বুক করুন →</a>
+    </div>
+    <div class="package-days">
+      <div class="day-card">
+        <div class="day-label">দিন ১ — আগমন ও পরিচিতি</div>
+        <div class="day-item"><div class="day-dot"></div><p>রিসোর্ট/ফার্মে আগমন ও চেক-ইন</p></div>
+        <div class="day-item"><div class="day-dot"></div><p>কৃষি ও খামার বিস্তারিত পরিদর্শন</p></div>
+        <div class="day-item"><div class="day-dot"></div><p>কৃষি বিশেষজ্ঞদের প্রশিক্ষণ সেশন</p></div>
+        <div class="day-item"><div class="day-dot"></div><p>গ্রামীণ সাংস্কৃতিক অনুষ্ঠান উপভোগ</p></div>
+        <div class="day-item"><div class="day-dot"></div><p>রাত্রীযাপন ও বিশ্রাম</p></div>
+      </div>
+      <div class="day-card">
+        <div class="day-label">দিন ২ — অভিজ্ঞতা ও বিদায়</div>
+        <div class="day-item"><div class="day-dot"></div><p>মৎস্য খামার পরিদর্শন ও অভিজ্ঞতা</p></div>
+        <div class="day-item"><div class="day-dot"></div><p>বাস্তব কৃষি কার্যক্রমে সরাসরি অংশগ্রহণ</p></div>
+        <div class="day-item"><div class="day-dot"></div><p>প্রশ্নোত্তর পর্ব ও সার্টিফিকেট প্রদান</p></div>
+        <div class="day-item"><div class="day-dot"></div><p>স্থানীয় তাজা কৃষিপণ্য ক্রয়ের সুযোগ</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <p class="section-label">আমাদের পণ্য</p>
+  <h2 class="section-title">সরাসরি <span class="hl">খামার থেকে</span> আপনার কাছে</h2>
+  <p class="section-desc">আমাদের খামার ও কৃষিজমি থেকে উৎপাদিত ১০০% নিরাপদ ও অর্গানিক পণ্য।</p>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-emoji">🐟</div>
+      <h4>তাজা মাছ</h4>
+      <p>পুকুর থেকে সরাসরি আনা তাজা দেশীয় মাছ</p>
+      <span class="product-badge">অর্গানিক</span>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-emoji">🥛</div>
+      <h4>দুধ ও দুগ্ধজাত পণ্য</h4>
+      <p>তাজা খাঁটি দুধ, দই, পনির ও মাখন</p>
+      <span class="product-badge">ফার্মফ্রেশ</span>
+    </div>
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-emoji">🥬</div>
+      <h4>দেশীয় শাকসবজি</h4>
+      <p>কীটনাশকমুক্ত সতেজ মৌসুমি শাকসবজি</p>
+      <span class="product-badge">কীটনাশকমুক্ত</span>
+    </div>
+    <div class="product-card reveal reveal-delay-3">
+      <div class="product-emoji">🍋</div>
+      <h4>মৌসুমি ফল</h4>
+      <p>প্রাকৃতিক পদ্ধতিতে চাষ করা তাজা ফলমূল</p>
+      <span class="product-badge">প্রাকৃতিক</span>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-emoji">🍯</div>
+      <h4>খেজুরের গুড় ও মধু</h4>
+      <p>খাঁটি প্রাকৃতিক গুড় ও বনের মধু</p>
+      <span class="product-badge">খাঁটি</span>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-emoji">🧄</div>
+      <h4>রসুন ও মশলা</h4>
+      <p>দেশীয় রসুন ও বিভিন্ন প্রাকৃতিক মশলা</p>
+      <span class="product-badge">দেশীয়</span>
+    </div>
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-emoji">🌾</div>
+      <h4>চাল ও শস্য</h4>
+      <p>মিনিকেট, বাসমতি সহ নানা জাতের সুগন্ধি চাল</p>
+      <span class="product-badge">প্রিমিয়াম</span>
+    </div>
+    <div class="product-card reveal reveal-delay-3">
+      <div class="product-emoji">🌿</div>
+      <h4>অর্গানিক কৃষিপণ্য</h4>
+      <p>বিভিন্ন ধরনের অর্গানিক ও প্রাকৃতিক পণ্য</p>
+      <span class="product-badge">অর্গানিক</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="why" id="why">
+  <p class="section-label">কেন আমরা ভিন্ন</p>
+  <h2 class="section-title" style="margin-bottom:48px;">আমাদের <span class="hl">বেছে নেওয়ার</span> কারণ</h2>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-num">০১</div>
+      <h4>বাস্তবভিত্তিক কৃষি শিক্ষা</h4>
+      <p>শুধু তত্ত্ব নয়, মাঠে নেমে হাতে-কলমে শিক্ষার সুযোগ — যা সত্যিকারের পরিবর্তন আনে।</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-num">০২</div>
+      <h4>অভিজ্ঞ বিশেষজ্ঞ প্রশিক্ষক</h4>
+      <p>দক্ষ ও অভিজ্ঞ কৃষিবিদ ও খামারির দল আপনাকে সঠিক দিকনির্দেশনা দেবে।</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-num">০৩</div>
+      <h4>অর্গানিক ও নিরাপদ খাদ্য</h4>
+      <p>কোনো ক্ষতিকর রাসায়নিক ছাড়া উৎপাদিত পণ্য সরাসরি আপনার পরিবারের কাছে।</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">০৪</div>
+      <h4>কৃষি ও পর্যটনের সমন্বয়</h4>
+      <p>শেখা ও ভ্রমণ একসাথে — পরিবারের সবার জন্য অনন্য অভিজ্ঞতা।</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-num">০৫</div>
+      <h4>কৃষকের সাথে সরাসরি সংযোগ</h4>
+      <p>মধ্যস্বত্বভোগীমুক্ত সরাসরি কেনাবেচা — কৃষক ও ভোক্তা উভয়ই লাভবান।</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-num">০৬</div>
+      <h4>কর্মসংস্থান সৃষ্টিতে অবদান</h4>
+      <p>তরুণ উদ্যোক্তাদের কৃষিতে আকৃষ্ট করে দেশের কৃষি খাতকে শক্তিশালী করা।</p>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section class="goals" id="goals">
+  <p class="section-label">আমাদের পরিকল্পনা</p>
+  <h2 class="section-title" style="margin-bottom:48px;">স্বল্প ও <span class="hl">দীর্ঘমেয়াদি লক্ষ্য</span></h2>
+  <div class="goals-grid">
+    <div class="goals-block">
+      <h3>⚡ স্বল্পমেয়াদি লক্ষ্য</h3>
+      <div class="goal-item"><div class="goal-check">✓</div><p>কৃষি প্রশিক্ষণ কেন্দ্র প্রতিষ্ঠা করা</p></div>
+      <div class="goal-item"><div class="goal-check">✓</div><p>খামার, পুকুর ও কৃষিজমি লিজ গ্রহণ</p></div>
+      <div class="goal-item"><div class="goal-check">✓</div><p>কৃষি পর্যটন কার্যক্রম চালু করা</p></div>
+      <div class="goal-item"><div class="goal-check">✓</div><p>ঢাকায় প্রথম "কৃষি শিখি ডেইরি শপ" চালু</p></div>
+    </div>
+    <div class="goals-block">
+      <h3>🌟 দীর্ঘমেয়াদি লক্ষ্য</h3>
+      <div class="goal-item"><div class="goal-check">→</div><p>দেশের অন্যতম কৃষিভিত্তিক প্রশিক্ষণ প্রতিষ্ঠান হওয়া</p></div>
+      <div class="goal-item"><div class="goal-check">→</div><p>কৃষকদের জন্য শক্তিশালী বাজার ব্যবস্থা গড়া</p></div>
+      <div class="goal-item"><div class="goal-check">→</div><p>সারা দেশে কৃষি শিখি ডেইরি শপ সম্প্রসারণ</p></div>
+      <div class="goal-item"><div class="goal-check">→</div><p>কৃষিভিত্তিক কর্মসংস্থানের জাতীয় মডেল প্রতিষ্ঠা</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS SLIDER -->
+<section class="testimonials-section" id="testimonials">
+  <p class="section-label">সফল শিক্ষার্থী ও ক্রেতাদের মতামত</p>
+  <h2 class="section-title">তারা কী <span class="hl">বলছেন</span> আমাদের সম্পর্কে</h2>
+  <div class="testi-track-wrap">
+    <div class="testi-track" id="testiTrack">
+      <!-- Page 1 -->
+      <div class="testi-card">
+        <div class="testi-item">
+          <span class="testi-quote">"</span>
+          <div class="testi-stars">★★★★★</div>
+          <p>কৃষি শিখির প্রশিক্ষণ আমার জীবন বদলে দিয়েছে। এখন আমি নিজেই একটি ছোট খামার পরিচালনা করছি এবং ভালো আয় করতে পারছি।</p>
+          <div class="testi-author">
+            <div class="testi-avatar av-g">রা</div>
+            <div class="testi-author-info">
+              <h5>রাশেদুল ইসলাম</h5>
+              <span>প্রশিক্ষণার্থী, রাজশাহী</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-item">
+          <span class="testi-quote">"</span>
+          <div class="testi-stars">★★★★★</div>
+          <p>২ দিনের কৃষি পর্যটন প্যাকেজটি অসাধারণ ছিল। পরিবার নিয়ে গিয়েছিলাম, সবাই অনেক মজা পেয়েছে এবং নতুন অনেক কিছু শিখেছি।</p>
+          <div class="testi-author">
+            <div class="testi-avatar av-b">সা</div>
+            <div class="testi-author-info">
+              <h5>সাবিনা আক্তার</h5>
+              <span>কৃষি পর্যটক, ঢাকা</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-item">
+          <span class="testi-quote">"</span>
+          <div class="testi-stars">★★★★★</div>
+          <p>ডেইরি শপ থেকে যে দুধ ও দই কিনেছি তা সত্যিই খাঁটি ও সুস্বাদু। শহরে বসেও এখন গ্রামের তাজা দুগ্ধপণ্য পাচ্ছি।</p>
+          <div class="testi-author">
+            <div class="testi-avatar av-o">কা</div>
+            <div class="testi-author-info">
+              <h5>কামরুল হাসান</h5>
+              <span>নিয়মিত গ্রাহক, ঢাকা</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Page 2 -->
+      <div class="testi-card">
+        <div class="testi-item">
+          <span class="testi-quote">"</span>
+          <div class="testi-stars">★★★★★</div>
+          <p>আমি একজন তরুণ উদ্যোক্তা। কৃষি শিখির মাধ্যমে মৎস্য চাষ শিখে এখন নিজেই একটি পুকুর লিজ নিয়ে সফলভাবে মাছ চাষ করছি।</p>
+          <div class="testi-author">
+            <div class="testi-avatar av-g">মি</div>
+            <div class="testi-author-info">
+              <h5>মিজানুর রহমান</h5>
+              <span>মৎস্য উদ্যোক্তা, নাটোর</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-item">
+          <span class="testi-quote">"</span>
+          <div class="testi-stars">★★★★★</div>
+          <p>স্কুলের বাচ্চাদের নিয়ে কৃষি ট্যুরে গিয়েছিলাম। তারা মাঠে কাজ করে, মাছ ধরে এবং প্রকৃতির সাথে একাত্ম হওয়ার সুযোগ পেয়েছে।</p>
+          <div class="testi-author">
+            <div class="testi-avatar av-b">না</div>
+            <div class="testi-author-info">
+              <h5>নাজমা বেগম</h5>
+              <span>শিক্ষিকা, বগুড়া</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-item">
+          <span class="testi-quote">"</span>
+          <div class="testi-stars">★★★★★</div>
+          <p>কৃষি শিখি আমাকে অর্গানিক চাষ পদ্ধতি শিখিয়েছে। এখন আমার সবজি বাগান থেকে সংগ্রহ করে নিজে খাই ও বিক্রি করি।</p>
+          <div class="testi-author">
+            <div class="testi-avatar av-o">আ</div>
+            <div class="testi-author-info">
+              <h5>আব্দুল করিম</h5>
+              <span>গৃহস্থ কৃষক, পাবনা</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="testi-controls">
+    <div class="testi-dot active" onclick="goToTesti(0)"></div>
+    <div class="testi-dot" onclick="goToTesti(1)"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p class="section-label" style="color:var(--green-light);">যোগাযোগ করুন</p>
+      <h2 class="section-title">আমাদের সাথে <span class="hl">কথা বলুন</span></h2>
+      <p class="section-desc">যেকোনো প্রশ্ন বা সেবা গ্রহণের জন্য আমাদের সাথে যোগাযোগ করুন। আমরা সর্বদা আপনার পাশে আছি।</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">🏢</div>
+          <div>
+            <h5>প্রধান কার্যালয়</h5>
+            <p>ঢাকা, বাংলাদেশ</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌾</div>
+          <div>
+            <h5>প্রশিক্ষণ কেন্দ্র</h5>
+            <p>নাটোর, বাংলাদেশ</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h5>ফোন</h5>
+            <p>+8801XXXXXXXXX</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h5>ইমেইল</h5>
+            <p>info@krishishikhi.com</p>
+          </div>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">▶️</a>
+        <a href="#" class="social-link">📷</a>
+        <a href="#" class="social-link">💼</a>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <h3>বার্তা পাঠান</h3>
+      <div class="form-group">
+        <label>আপনার নাম</label>
+        <input type="text" placeholder="যেমন: মোহাম্মদ রহিম">
+      </div>
+      <div class="form-group">
+        <label>ফোন নম্বর</label>
+        <input type="tel" placeholder="+880 1X-XXXXXXXX">
+      </div>
+      <div class="form-group">
+        <label>ইমেইল</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>বিষয়</label>
+        <select>
+          <option value="">বিষয় নির্বাচন করুন</option>
+          <option>কৃষি প্রশিক্ষণ</option>
+          <option>কৃষি পর্যটন প্যাকেজ বুকিং</option>
+          <option>ডেইরি শপ / পণ্য অর্ডার</option>
+          <option>অংশীদারিত্ব</option>
+          <option>অন্যান্য</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>বার্তা</label>
+        <textarea placeholder="আপনার বার্তা লিখুন..."></textarea>
+      </div>
+      <button class="btn-form" onclick="this.textContent='✓ বার্তা পাঠানো হয়েছে!'; this.style.background='#1a5c35'; setTimeout(()=>{this.textContent='বার্তা পাঠান';this.style.background='';},3000)">বার্তা পাঠান</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-slogan">
+    <strong>"শিখি কৃষি, গড়ি সমৃদ্ধ বাংলাদেশ"</strong>
+    আমরা কৃষক, আমরা গর্বিত
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <img src="images/logo.jpeg" style="height:36px;width:36px;object-fit:contain;border-radius:6px;" alt="logo">
+    <div style="font-family:'Raleway',sans-serif;font-size:13px;font-weight:700;color:rgba(255,255,255,0.4);">
+      www.krishishikhi.com
+    </div>
+  </div>
+  <div class="footer-copy">
+    © ২০২৬ কৃষি শিখি এগ্রো লিমিটেড<br>সর্বস্বত্ব সংরক্ষিত
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
